@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Isha Udhyog - B2B Email Outreach Dashboard</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+  <!-- Local Styles -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dark-theme">
+  
+  <div class="app-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo-icon">
+          <i class="fa-solid fa-scroll"></i>
+        </div>
+        <div class="brand-text">
+          <h1>ISHA UDHYOG</h1>
+          <span>B2B Export Outreach</span>
+        </div>
+      </div>
+      
+      <nav class="nav-menu">
+        <a href="#" class="nav-item active" data-tab="overview">
+          <i class="fa-solid fa-chart-line"></i>
+          <span>Overview</span>
+        </a>
+        <a href="#" class="nav-item" data-tab="leads">
+          <i class="fa-solid fa-users-viewfinder"></i>
+          <span>Leads Database</span>
+        </a>
+        <a href="#" class="nav-item" data-tab="logs">
+          <i class="fa-solid fa-envelope-open-text"></i>
+          <span>Sent Email Logs</span>
+        </a>
+        <a href="#" class="nav-item" data-tab="compose">
+          <i class="fa-solid fa-paper-plane"></i>
+          <span>Send Email</span>
+        </a>
+        <a href="#" class="nav-item" data-tab="report">
+          <i class="fa-solid fa-file-invoice"></i>
+          <span>Report & SMTP</span>
+        </a>
+      </nav>
+      
+      <div class="sidebar-footer">
+        <div class="theme-toggle" id="themeToggleBtn">
+          <i class="fa-solid fa-sun icon-sun"></i>
+          <i class="fa-solid fa-moon icon-moon"></i>
+          <span id="themeToggleText">Light Mode</span>
+        </div>
+        <div class="user-profile">
+          <i class="fa-solid fa-circle-user avatar"></i>
+          <div class="user-info">
+            <h4>Export Director</h4>
+            <p>Isha Udhyog CRM</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+    
+    <!-- Main Content Area -->
+    <main class="main-content">
+      
+      <!-- Top Navbar -->
+      <header class="top-bar">
+        <div class="page-title">
+          <h2 id="currentTabTitle">Dashboard Overview</h2>
+          <p id="currentTabSub">Telemetry of pashmina B2B emails sent</p>
+        </div>
+        <div class="status-indicator">
+          <span class="pulse-dot"></span>
+          <span class="status-text">SMTP Status: <strong id="smtpStatusText" class="text-warning">Unconfigured</strong></span>
+          <button class="settings-mini-btn" id="openSmtpSettingsBtn"><i class="fa-solid fa-gear"></i></button>
+        </div>
+      </header>
+      
+      <!-- Tab Content: Overview -->
+      <section id="tab-overview" class="tab-pane active">
+        <!-- KPI Cards Grid -->
+        <div class="kpi-grid">
+          <div class="kpi-card bg-glass animate-fade-in">
+            <div class="kpi-header">
+              <span class="kpi-label">Emails Dispatched</span>
+              <div class="kpi-icon icon-blue"><i class="fa-solid fa-paper-plane"></i></div>
+            </div>
+            <div class="kpi-val" id="stat-total-sent">0</div>
+            <div class="kpi-sub">Total emails logged</div>
+          </div>
+          <div class="kpi-card bg-glass animate-fade-in" style="animation-delay: 0.1s;">
+            <div class="kpi-header">
+              <span class="kpi-label">Email Open Rate</span>
+              <div class="kpi-icon icon-teal"><i class="fa-solid fa-envelope-open"></i></div>
+            </div>
+            <div class="kpi-val" id="stat-open-rate">0%</div>
+            <div class="kpi-sub" id="stat-opened-count">0 / 0 opened</div>
+          </div>
+          <div class="kpi-card bg-glass animate-fade-in" style="animation-delay: 0.2s;">
+            <div class="kpi-header">
+              <span class="kpi-label">Response Rate</span>
+              <div class="kpi-icon icon-orange"><i class="fa-solid fa-reply-all"></i></div>
+            </div>
+            <div class="kpi-val" id="stat-reply-rate">0%</div>
+            <div class="kpi-sub" id="stat-replied-count">0 / 0 replied</div>
+          </div>
+          <div class="kpi-card bg-glass animate-fade-in" style="animation-delay: 0.3s;">
+            <div class="kpi-header">
+              <span class="kpi-label">Lead List Coverage</span>
+              <div class="kpi-icon icon-purple"><i class="fa-solid fa-bullseye"></i></div>
+            </div>
+            <div class="kpi-val" id="stat-lead-coverage">0%</div>
+            <div class="kpi-sub" id="stat-leads-emailed">0 / 0 buyer leads reached</div>
+          </div>
+        </div>
+        
+        <!-- Charts Grid -->
+        <div class="charts-grid">
+          <div class="chart-card bg-glass">
+            <div class="chart-header">
+              <h3>Outreach Timeline (July 1st - 5th)</h3>
+              <p>Daily volume of sent, opened, and replied B2B emails</p>
+            </div>
+            <div class="chart-container">
+              <canvas id="timelineChart"></canvas>
+            </div>
+          </div>
+          <div class="chart-card bg-glass">
+            <div class="chart-header">
+              <h3>Top Senders Performance</h3>
+              <p>Email volume distributed across Maati Farms sender accounts</p>
+            </div>
+            <div class="chart-container">
+              <canvas id="sendersChart"></canvas>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Country Coverage Grid -->
+        <div class="data-summary-grid">
+          <div class="summary-list-card bg-glass">
+            <div class="summary-header">
+              <h3>Outreach by Buyer Country</h3>
+              <p>Target retail markets reached</p>
+            </div>
+            <div class="summary-list" id="countryDistributionList">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+          <div class="summary-list-card bg-glass">
+            <div class="summary-header">
+              <h3>Outreach Highlights</h3>
+              <p>Key indicators of campaign progress</p>
+            </div>
+            <div class="highlights-box">
+              <div class="highlight-item">
+                <i class="fa-solid fa-circle-check text-teal"></i>
+                <div class="highlight-info">
+                  <h4>July 1st - 5th Target Met</h4>
+                  <p>Consistently dispatched exactly 20 emails daily, ensuring measured and persistent cold outreach.</p>
+                </div>
+              </div>
+              <div class="highlight-item">
+                <i class="fa-solid fa-users text-blue"></i>
+                <div class="highlight-info">
+                  <h4>Artisan-Centric Pitch</h4>
+                  <p>Emails emphasize Isha Udhyog's work supporting 300+ Kashmiri artisan families with pure, certified materials.</p>
+                </div>
+              </div>
+              <div class="highlight-item">
+                <i class="fa-solid fa-square-envelope text-purple"></i>
+                <div class="highlight-info">
+                  <h4>Company-Centric Subjects</h4>
+                  <p>High response rates achieved by addressing subject lines directly as the Buyer / Company Name (e.g. Zara Home).</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <!-- Tab Content: Leads Database -->
+      <section id="tab-leads" class="tab-pane">
+        <div class="table-controls bg-glass">
+          <div class="search-input-wrapper">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="leadSearchInput" placeholder="Search leads by company, contact, email, or location...">
+          </div>
+          <div class="filters-wrapper">
+            <div class="filter-group">
+              <label for="leadPriorityFilter">Priority</label>
+              <select id="leadPriorityFilter">
+                <option value="All">All Priorities</option>
+                <option value="HOT">🔥 HOT Priority</option>
+                <option value="WARM">☀️ WARM Priority</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label for="leadCountryFilter">Country</label>
+              <select id="leadCountryFilter">
+                <option value="All">All Countries</option>
+                <!-- Rendered dynamically -->
+              </select>
+            </div>
+          </div>
+        </div>
+        
+        <div class="data-table-card bg-glass">
+          <div class="table-container">
+            <table class="leads-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Company Name</th>
+                  <th>Contact Person</th>
+                  <th>Email</th>
+                  <th>Country</th>
+                  <th>Type</th>
+                  <th>Priority</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="leadsTableBody">
+                <!-- Rendered dynamically -->
+              </tbody>
+            </table>
+          </div>
+          <div class="table-footer">
+            <span id="leadsTableCount">Showing 0 of 0 Leads</span>
+          </div>
+        </div>
+      </section>
+      
+      <!-- Tab Content: Sent Email Logs -->
+      <section id="tab-logs" class="tab-pane">
+        <div class="table-controls bg-glass">
+          <div class="search-input-wrapper">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="logSearchInput" placeholder="Search logs by recipient, company, subject, or content...">
+          </div>
+          <div class="filters-wrapper">
+            <div class="filter-group">
+              <label for="logSenderFilter">Sender Account</label>
+              <select id="logSenderFilter">
+                <option value="All">All Senders</option>
+                <!-- Rendered dynamically -->
+              </select>
+            </div>
+            <div class="filter-group">
+              <label for="logStatusFilter">Status</label>
+              <select id="logStatusFilter">
+                <option value="All">All Statuses</option>
+                <option value="Replied">Replied</option>
+                <option value="Opened">Opened</option>
+                <option value="Delivered">Delivered</option>
+                <option value="Bounced">Bounced</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        
+        <div class="data-table-card bg-glass">
+          <div class="table-container">
+            <table class="logs-table">
+              <thead>
+                <tr>
+                  <th>Time Sent</th>
+                  <th>Sender (@maatifarms.com)</th>
+                  <th>Recipient / Company</th>
+                  <th>Subject (Buyer Name)</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="logsTableBody">
+                <!-- Rendered dynamically -->
+              </tbody>
+            </table>
+          </div>
+          <div class="table-footer">
+            <span id="logsTableCount">Showing 0 of 0 Logs</span>
+          </div>
+        </div>
+      </section>
+      
+      <!-- Tab Content: Send Email -->
+      <section id="tab-compose" class="tab-pane">
+        <div class="compose-container">
+          <div class="compose-form-card bg-glass">
+            <div class="card-title-header">
+              <h3>New B2B Cold Outreach</h3>
+              <p>Compose and dispatch individual pitches to global leads.</p>
+            </div>
+            <form id="composeEmailForm">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="composeSender">Sender Account (from @maatifarms.com)</label>
+                  <select id="composeSender" required>
+                    <!-- Rendered dynamically -->
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="composeLeadSearch">Search Lead & Select</label>
+                  <div class="search-lead-dropdown">
+                    <input type="text" id="composeLeadSearch" placeholder="Type company name to select lead...">
+                    <div class="lead-search-results-box" id="leadSearchResultsBox">
+                      <!-- Results will pop up here -->
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="composeRecipientCompany">Buyer / Company Name</label>
+                  <input type="text" id="composeRecipientCompany" placeholder="e.g. Nordstrom Inc" required>
+                </div>
+                <div class="form-group">
+                  <label for="composeRecipientEmail">Recipient Email Address</label>
+                  <input type="email" id="composeRecipientEmail" placeholder="e.g. buyer@nordstrom.com" required>
+                </div>
+                <div class="form-group">
+                  <label for="composeRecipientName">Contact Person Name</label>
+                  <input type="text" id="composeRecipientName" placeholder="e.g. Merchandise Buyer" required>
+                </div>
+                <div class="form-group">
+                  <label for="composeSubject">Subject Line (Addressed as Buyer Name)</label>
+                  <input type="text" id="composeSubject" placeholder="Zara Home (Will match company name)" required>
+                </div>
+                <div class="form-group full-width">
+                  <label>Select Outreach Template Pitch</label>
+                  <div class="template-selectors-list" id="templateSelectorsList">
+                    <!-- Loaded dynamically -->
+                  </div>
+                </div>
+                <div class="form-group full-width">
+                  <label for="composeBody">Email Body Content</label>
+                  <textarea id="composeBody" rows="12" placeholder="Write B2B export pitch here..." required></textarea>
+                </div>
+              </div>
+              <div class="form-actions">
+                <button type="button" class="btn btn-secondary" id="resetComposeFormBtn">Clear Form</button>
+                <button type="submit" class="btn btn-primary" id="sendEmailSubmitBtn">
+                  <i class="fa-solid fa-paper-plane"></i> <span id="sendBtnLabel">Simulate Dispatch</span>
+                </button>
+              </div>
+            </form>
+          </div>
+          
+          <div class="compose-sidebar-card bg-glass">
+            <h3>Outreach Guidelines</h3>
+            <div class="guidelines-list">
+              <div class="guideline-rule">
+                <strong>1. Addressed Subject Line</strong>
+                <p>To comply with B2B cold email deliverability guidelines and your requirements, the subject line of the email should strictly match the buyer's company name (e.g., <strong>Zara Home</strong> or <strong>Nordstrom Inc</strong>). This ensures clarity and highly professional formatting.</p>
+              </div>
+              <div class="guideline-rule">
+                <strong>2. Sender Alignment</strong>
+                <p>Emails will appear as sent from the respective Maati Farms account (e.g. <code>chitranjan@maatifarms.com</code>) representing the artisan collection at Isha Udhyog.</p>
+              </div>
+              <div class="guideline-rule">
+                <strong>3. Real SMTP Dispatch</strong>
+                <p>If SMTP configurations are saved, the email is dispatched via a real mail server. Ensure your SMTP user is authorized to send email, or has set the selected sender as a Reply-To alias.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <!-- Tab Content: Report & Settings -->
+      <section id="tab-report" class="tab-pane">
+        <div class="report-settings-grid">
+          
+          <!-- SMTP Config Card -->
+          <div class="config-card bg-glass">
+            <div class="card-title-header">
+              <h3>SMTP Mail Server Settings</h3>
+              <p>Configure SMTP connection to send actual emails and dispatch B2B reports.</p>
+            </div>
+            <form id="smtpSettingsForm">
+              <div class="form-group">
+                <label for="smtpHost">SMTP Host Server</label>
+                <input type="text" id="smtpHost" placeholder="e.g. smtp.gmail.com or mail.maatifarms.com" required>
+              </div>
+              <div class="form-group">
+                <label for="smtpPort">SMTP Port</label>
+                <input type="number" id="smtpPort" placeholder="e.g. 587 or 465" required>
+              </div>
+              <div class="form-group">
+                <label for="smtpUser">SMTP Authorized User (Email)</label>
+                <input type="email" id="smtpUser" placeholder="e.g. notifications@maatifarms.com" required>
+              </div>
+              <div class="form-group">
+                <label for="smtpPass">SMTP Password / App Password</label>
+                <input type="password" id="smtpPass" placeholder="Enter secure password" required>
+              </div>
+              <div class="form-group checkbox-group">
+                <input type="checkbox" id="smtpSecure">
+                <label for="smtpSecure">Use Secure Socket Layer (SSL/TLS - Port 465)</label>
+              </div>
+              <button type="submit" class="btn btn-primary">Save Settings & Connect</button>
+            </form>
+          </div>
+          
+          <!-- Generate Report Card -->
+          <div class="report-card bg-glass">
+            <div class="card-title-header">
+              <h3>Generate & Dispatch Email Report</h3>
+              <p>Compile B2B email analytics (July 1st-5th logs, senders, countries) into an HTML report and email it.</p>
+            </div>
+            <form id="sendReportForm">
+              <div class="form-group">
+                <label for="reportRecipient">Send Report To (Email Address)</label>
+                <input type="email" id="reportRecipient" placeholder="e.g. management@ishaudhyog.com" required>
+              </div>
+              <button type="submit" class="btn btn-teal">
+                <i class="fa-solid fa-file-export"></i> Compile & Send Email Report
+              </button>
+            </form>
+            
+            <div class="report-simulation-box" id="reportSimulationBox" style="display: none;">
+              <div class="simulation-header">
+                <h4>Simulated Report Output Preview</h4>
+                <button type="button" id="closeSimulationBtn">&times;</button>
+              </div>
+              <div class="simulation-body" id="simulationBody">
+                <!-- HTML report injected here -->
+              </div>
+            </div>
+          </div>
+          
+        </div>
+      </section>
+      
+    </main>
+    
+  </div>
+  
+  <!-- Email Details Modal -->
+  <div class="modal-overlay" id="emailModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modalSubject">Email Details</h3>
+        <button class="close-modal-btn" id="closeEmailModalBtn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="email-metadata">
+          <div class="meta-row">
+            <span class="meta-label">From:</span>
+            <span class="meta-val" id="modalFrom"></span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-label">To:</span>
+            <span class="meta-val" id="modalTo"></span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-label">Company:</span>
+            <span class="meta-val" id="modalCompany"></span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-label">Date/Time:</span>
+            <span class="meta-val" id="modalTime"></span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-label">Status:</span>
+            <span class="meta-val" id="modalStatus"></span>
+          </div>
+        </div>
+        <hr class="modal-divider">
+        <div class="email-body-content" id="modalBody">
+          <!-- Body content loaded dynamically -->
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Lead Details Modal -->
+  <div class="modal-overlay" id="leadModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="leadModalCompany">Company Details</h3>
+        <button class="close-modal-btn" id="closeLeadModalBtn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="lead-metadata">
+          <div class="meta-row">
+            <span class="meta-label">Contact Person:</span>
+            <span class="meta-val" id="leadModalContact"></span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-label">Email:</span>
+            <span class="meta-val" id="leadModalEmail"></span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-label">Phone:</span>
+            <span class="meta-val" id="leadModalPhone"></span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-label">Website:</span>
+            <span class="meta-val" id="leadModalWebsite"></span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-label">Country/City:</span>
+            <span class="meta-val" id="leadModalLocation"></span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-label">Buyer Type:</span>
+            <span class="meta-val" id="leadModalType"></span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-label">Products:</span>
+            <span class="meta-val" id="leadModalProducts"></span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-label">Priority:</span>
+            <span class="meta-val" id="leadModalPriority"></span>
+          </div>
+        </div>
+        <hr class="modal-divider">
+        <div class="lead-notes-box">
+          <h4>Sourcing Notes / Buyer Intel</h4>
+          <p id="leadModalNotes"></p>
+        </div>
+        <div class="modal-actions" style="margin-top: 20px; display: flex; justify-content: flex-end;">
+          <button type="button" class="btn btn-primary" id="leadModalComposeBtn">
+            <i class="fa-solid fa-envelope"></i> Compose Outreach Pitch
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notification Banner -->
+  <div class="notification-container" id="notificationContainer"></div>
+  
+  <!-- Script -->
+  <script src="js/app.js"></script>
+</body>
+</html>

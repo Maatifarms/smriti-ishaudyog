@@ -1,0 +1,24 @@
+{
+  "name": "smriti-email-report",
+  "version": "1.0.0",
+  "description": "Email Dispatch & Reporting Dashboard for Isha Udhyog",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "email",
+    "report",
+    "dashboard",
+    "exporter"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "body-parser": "^1.20.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "nodemailer": "^6.9.13"
+  }
+}

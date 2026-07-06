@@ -6,8 +6,7 @@ from urllib.parse import urlparse
 def generate_report():
     workspace_dir = r"c:\Users\ojhar\SMRITI REPORT"
     emails_file = os.path.join(workspace_dir, "data", "emails.json")
-    artifact_dir = r"C:\Users\ojhar\.gemini\antigravity-ide\brain\bb2344a0-5bd5-4d51-b230-d56bea3816ec"
-    report_file = os.path.join(artifact_dir, "outreach_analytics_report.md")
+    report_file = os.path.join(workspace_dir, "outreach_analytics_report.md")
     
     if not os.path.exists(emails_file):
         print(f"Error: emails database not found at {emails_file}")
